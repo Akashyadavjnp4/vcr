@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Custom WP Header</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Header */
+        .site-header {
+            background: #232F3E;
+            color: #fff;
+            padding: 0.8rem 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            position: relative;
+        }
+
+        /* Logo */
+        .logo img {
+            height: 52px;
+        }
+    
+
+        /* Menu */
+        .menu-toggle {
+            display: none;
+            border: none;
+            color: #fff;
+            cursor: pointer;
+
+        }
+
+        .main-nav {
+            margin-left: auto;
+        }
+
+        .menu {
+            display: flex;
+            gap: 2rem;
+            justify-content: flex-end;
+        }
+
+        .menu li {
+            position: relative;
+        }
+
+        .menu a {
+            color: #fff;
+            font-weight: 600;
+            padding: 0.5rem;
+            transition: color 0.3s;
+            font-size: 1rem;
+            text-transform: uppercase;
+            color:#fff;
+        }
+
+        .menu a:hover {
+            text-decoration: underline;
+        }
+
+        /* Dropdown */
+        .has-dropdown .dropdown {
+            display: none;
+            position: absolute;
+            top: 100%;
+            margin: 5px;
+            left: 0;
+            background: #fff;
+            color: #000;
+            padding: 1rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            z-index: 5;
+            gap: 2rem;
+            border-radius: 15px;
+            flex-direction: row;
+            border-bottom: 2px solid #f26522;
+        }
+
+
+        .dropdown {
+            display: flex;
+            /* min-width: 400px; */
+            padding: 1rem;
+            background: #fff;
+            color: #000;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+        }
+
+        .dropdown-column {
+            flex: 1;
+            width: 180px;
+            padding-right: 1rem;
+            border-right: 1px solid #ddd;
+        }
+
+
+        .dropdown-column:last-child {
+            border-right: none;
+        }
+
+        .dropdown-column h4 {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            color: #333;
+            border-bottom: 3px solid #f26522;
+            padding-bottom: 0.15rem;
+        }
+
+        .dropdown-column ul {
+            margin-top: 0.5rem;
+        }
+
+        .dropdown-column ul li a {
+            color: #333;
+            font-size: 0.95rem;
+            padding: 3px 0;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+
+        .has-dropdown.open .dropdown {
+            display: flex;
+        }
+
+        .dropdown-column ul {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .dropdown-column ul li a {
+            color: #000;
+            font-size: 0.8rem;
+            font-weight: 300;
+            text-transform: none;
+            padding: 2px 6px;
+        }
+
+        .dropdown-column ul li a:hover {
+            background-color: #f26522;
+            color: #fff;
+            text-decoration: none;
+            padding: 2px 6px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 0.8rem;
+        }
+
+        .btn {
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .btn-demo,
+        .btn-login {
+            background: transparent;
+            border: 1px solid#f26522;
+            ;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .btn-demo:hover,
+        .btn-login:hover {
+            text-decoration: underline;
+        }
+
+        .btn-signup {
+            background: #f26522;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .btn-signup:hover {
+            text-decoration: underline;
+        }
+
+        /* Mobile */
+       
+@media (max-width: 768px) {
+    .menu,
+    .header-actions {
+        display: none;
+    }
+        .logo{
+            padding-top:10px;
+            padding-bottom:10px;
+        }
+         .main-nav .menu li {
+        display: flex;
+        flex-direction: column;
+        gap: 1px; /* space between links/buttons */
+        margin-bottom: 1px; /* optional extra spacing */
+    }
+
+    .main-nav .menu li a.btn {
+        display: inline-block; /* ensures buttons are block-like */
+        text-align: center;
+    }
+
+
+
+.menu-toggle {
+    display: block !important;
+    font-size: 2rem;
+    background: none;
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    z-index: 1000;
+    position: absolute;  /* absolute to container */
+    top: 5px;           /* distance from top of header */
+    right: 20px; 
+  
+}
+
+    /* Show menu and header buttons when active */
+    .main-nav.active {
+        display: flex !important;
+        flex-direction: column;
+        background: #111;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        width: 100%;
+        padding: 1rem;
+        z-index: 999;
+    }
+
+    .main-nav.active .menu {
+        display: flex !important;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .main-nav.active .header-actions {
+        display: flex !important;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    /* Dropdowns */
+    .has-dropdown .dropdown {
+        position: static;
+        min-width: 0;
+        box-shadow: none;
+        padding: 0.5rem 0;
+        flex-direction: column;
+    }
+       .btn-login {
+       padding-top:15px;
+       margin-bottom: 15px !important;
+        }
+
+}
+
+
+      
+         @media (min-width: 769px) {
+            .has-dropdown:hover .dropdown {
+                display: flex !important;
+            }
+             /* .menu-toggle:hover+.main-nav {
+                display: flex !important;
+            } */
+        } 
+    </style>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container">
+            <!-- Logo -->
+            <div class="logo">
+                <a href="<?php echo esc_url(home_url('/')); ?>">
+                    <img src="lOGO (3).png" alt="Site Logo">
+                </a>
+            </div>
+
+            <!-- Navigation Toggle Button -->
+            <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+
+            <!-- Navigation -->
+            <nav class="main-nav" aria-label="Main Navigation">
+                <ul class="menu">
+                    <li class="has-dropdown">
+                        <a href="#">Products</a>
+                        <div class="dropdown">
+                            <div class="dropdown-column">
+                                <h4>Solutions</h4>
+
+                                <ul>
+                                    <li><a href="#">eLearning App</a></li>
+                                    <li><a href="#">Multi-DRM Solution</a></li>
+                                    <li><a href="#">White-Label OTT</a></li>
+                                    <li><a href="#">App Security</a></li>
+                                </ul>
+                            </div>
+                            <div class="dropdown-column">
+                                <h4>Streaming</h4>
+                                <ul>
+                                    <li><a href="#">Video Streaming Platform</a></li>
+                                    <li><a href="#">Video on Demand</a></li>
+                                    <li><a href="#">Live Streaming Platform</a></li>
+                                    <li><a href="#">Video Hosting</a></li>
+                                    <li><a href="#">Amazon IVS</a></li>
+                                    <li><a href="#">AWS Pricing</a></li>
+                                    <li><a href="#">Amazon CloudFront</a></li>
+                                    <li><a href="#">Two-Way Streaming</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+                    <li><a href="#">Pricing</a></li>
+                    <li class="has-dropdown">
+                        <a href="#">Company</a>
+                        <div class="dropdown">
+                            <div class="dropdown-column">
+                                <ul>
+                                    <li><a href="#">Our Story</a></li>
+                                    <li><a href="#">Team</a></li>
+                                    <li><a href="#">Careers</a></li>
+                                    <li><a href="#">Careers</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </li>
+
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#" class="btn btn-demo"> Book A Demo</a></li>
+                    <li><a href="#" class="btn btn-login" > Login</a></li>
+                    <li><a href="#" class="btn btn-signup"> Sign Up</a></li>
+                </ul>
+
+            </nav>
+
+        </div>
+    </header>
+
+    <script>
+       
+        // document.querySelector('.menu-toggle').addEventListener('click', function () {
+        //     document.querySelector('.main-nav').classList.toggle('active');
+        // });
+        const menuToggle = document.querySelector('.menu-toggle');
+const mainNav = document.querySelector('.main-nav');
+
+menuToggle.addEventListener('click', function () {
+    mainNav.classList.toggle('active');
+
+    // Toggle icon
+    if (mainNav.classList.contains('active')) {
+        menuToggle.textContent = '✖'; // cross
+    } else {
+        menuToggle.textContent = '☰'; // hamburger
+    }
+});
+
+
+       
+        document.querySelectorAll('.has-dropdown > a').forEach(function (link) {
+            link.addEventListener('click', function (e) {
+                if (window.innerWidth <= 768) { 
+                    e.preventDefault();
+                    
+                    document.querySelectorAll('.has-dropdown').forEach(function (item) {
+                        if (item !== link.parentNode) item.classList.remove('open');
+                    });
+                    link.parentNode.classList.toggle('open');
+                }
+            });
+        });
+
+        // Close dropdowns on outside click (mobile)
+        document.addEventListener('click', function (e) {
+            if (!e.target.closest('.has-dropdown') && window.innerWidth <= 768) {
+                document.querySelectorAll('.has-dropdown').forEach(function (item) {
+                    item.classList.remove('open');
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
